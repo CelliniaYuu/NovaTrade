@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NovaTrade – Hệ thống Phân tích Chứng khoán</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <!-- Animated background grid -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow bg-glow--1"></div>
+  <div class="bg-glow bg-glow--2"></div>
+  <div class="bg-glow bg-glow--3"></div>
+
+  <!-- Ticker tape -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span class="tick up">VNM +1.24%</span>
+      <span class="tick down">VIC -0.66%</span>
+      <span class="tick up">FPT +2.10%</span>
+      <span class="tick down">TCB -0.33%</span>
+      <span class="tick up">HPG +0.88%</span>
+      <span class="tick up">MWG +1.55%</span>
+      <span class="tick down">SHB -0.20%</span>
+      <span class="tick up">VHM +0.74%</span>
+      <span class="tick up">VNM +1.24%</span>
+      <span class="tick down">VIC -0.66%</span>
+      <span class="tick up">FPT +2.10%</span>
+      <span class="tick down">TCB -0.33%</span>
+      <span class="tick up">HPG +0.88%</span>
+      <span class="tick up">MWG +1.55%</span>
+      <span class="tick down">SHB -0.20%</span>
+      <span class="tick up">VHM +0.74%</span>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <div class="nav-logo">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <path d="M4 20 L10 12 L16 16 L22 6" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="22" cy="6" r="2.5" fill="var(--accent)"/>
+          </svg>
+        </div>
+        <span class="logo-text">Nova<span class="accent">Trade</span></span>
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <div class="nav-user-badge">
+        <div class="avatar-guest">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+          </svg>
+        </div>
+        <span class="user-label">Khách</span>
+      </div>
+      <a href="login.html" class="btn-login">
+        <span>Đăng nhập</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <main class="hero">
+    <div class="hero-content">
+
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Hệ thống đang hoạt động
+      </div>
+
+      <h1 class="hero-title">
+        Chào mừng đến với<br/>
+        <span class="title-highlight">Nova<span class="accent">Trade</span></span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Nền tảng giám sát &amp; phân tích chỉ số chứng khoán thông minh.<br/>
+        Theo dõi MA, RSI, MACD và hàng chục chỉ số kỹ thuật theo thời gian thực.
+      </p>
+
+      <div class="hero-actions">
+        <a href="register.html" class="btn-primary">
+          <span>Trải nghiệm ngay</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+        <a href="login.html" class="btn-ghost">Đã có tài khoản?</a>
+      </div>
+
+      <!-- Stats row -->
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-value">8+</span>
+          <span class="stat-label">Mã cổ phiếu</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-value">6</span>
+          <span class="stat-label">Chỉ số kỹ thuật</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-value">Real-time</span>
+          <span class="stat-label">Cập nhật liên tục</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Mock chart panel -->
+    <div class="hero-visual">
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div class="chart-card-title">
+            <span class="chart-ticker">VNM</span>
+            <span class="chart-name">Vinamilk</span>
+          </div>
+          <div class="chart-price">
+            <span class="price-val">82,400</span>
+            <span class="price-chg up">+1.24%</span>
+          </div>
+        </div>
+        <div class="chart-area">
+          <svg viewBox="0 0 320 120" preserveAspectRatio="none" class="sparkline">
+            <defs>
+              <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0,90 L30,80 L60,85 L90,60 L120,65 L150,45 L180,50 L210,30 L240,35 L270,20 L320,15"
+                  stroke="var(--accent)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M0,90 L30,80 L60,85 L90,60 L120,65 L150,45 L180,50 L210,30 L240,35 L270,20 L320,15 L320,120 L0,120Z"
+                  fill="url(#sparkGrad)"/>
+          </svg>
+        </div>
+        <div class="chart-indicators">
+          <div class="ind-row">
+            <span class="ind-label">RSI(14)</span>
+            <div class="ind-bar-wrap"><div class="ind-bar" style="width:62%"></div></div>
+            <span class="ind-val neutral">62.4</span>
+          </div>
+          <div class="ind-row">
+            <span class="ind-label">MA20</span>
+            <div class="ind-bar-wrap"><div class="ind-bar up-bar" style="width:78%"></div></div>
+            <span class="ind-val up">81,200</span>
+          </div>
+          <div class="ind-row">
+            <span class="ind-label">MACD</span>
+            <div class="ind-bar-wrap"><div class="ind-bar up-bar" style="width:55%"></div></div>
+            <span class="ind-val up">+0.82</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating mini cards -->
+      <div class="float-card float-card--1">
+        <span class="fc-label">Vol Spike</span>
+        <span class="fc-val up">+187%</span>
+      </div>
+      <div class="float-card float-card--2">
+        <span class="fc-label">Top Volume</span>
+        <span class="fc-val">FPT</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📈</div>
+        <h3>Biểu đồ kỹ thuật</h3>
+        <p>Candlestick chart với MA, RSI, MACD, Volume Spike cập nhật liên tục</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏦</div>
+        <h3>Chỉ số tài chính</h3>
+        <p>P/E, P/B, ROE, ROA, EPS và báo cáo lợi nhuận theo từng quý</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Cảnh báo thông minh</h3>
+        <p>Nhận thông báo khi RSI quá mua/quá bán hoặc đột biến khối lượng</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <h3>So sánh cổ phiếu</h3>
+        <p>Đặt cạnh nhiều mã để phân tích và đưa ra quyết định chính xác hơn</p>
+      </div>
+    </div>
+  </section>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

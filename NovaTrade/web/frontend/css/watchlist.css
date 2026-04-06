@@ -1,0 +1,313 @@
+/* ============================================
+   NovaTrade – Watchlist CSS
+   ============================================ */
+
+/* ── Add bar ── */
+.wl-add-bar {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.5rem;
+  animation: fadeUp 0.4s ease both;
+  gap: 1rem; flex-wrap: wrap;
+}
+.wl-add-left {
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.wl-count-label {
+  font-size: 0.85rem; color: var(--text-2);
+}
+.wl-count-label strong {
+  color: var(--accent-hi);
+  font-family: var(--font-mono);
+}
+.wl-add-right {
+  display: flex; align-items: center; gap: 0.65rem;
+}
+.wl-add-select {
+  background: var(--bg-card2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-1);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  padding: 0.45rem 0.9rem;
+  outline: none; cursor: pointer;
+  transition: border-color 0.2s;
+  min-width: 200px;
+}
+.wl-add-select:focus { border-color: var(--accent); }
+.wl-add-select option { background: #111318; }
+
+.wl-add-btn {
+  display: flex; align-items: center; gap: 0.4rem;
+  padding: 0.48rem 1.1rem;
+  background: var(--accent); color: #fff;
+  border: none; border-radius: var(--radius-sm);
+  font-size: 0.82rem; font-weight: 600;
+  cursor: pointer; font-family: var(--font-body);
+  transition: background 0.2s, transform 0.15s;
+  white-space: nowrap;
+}
+.wl-add-btn:hover { background: #6d28d9; transform: translateY(-1px); }
+
+/* ── Empty state ── */
+.wl-empty {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 5rem 2rem; gap: 0.75rem;
+  animation: fadeUp 0.4s ease both;
+}
+.wl-empty-icon { font-size: 3rem; opacity: 0.4; }
+.wl-empty h3 {
+  font-family: var(--font-disp);
+  font-size: 1.1rem; color: var(--text-2);
+}
+.wl-empty p { font-size: 0.85rem; color: var(--text-3); }
+
+/* ── Watchlist card grid ── */
+.wl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+/* ── Watchlist card ── */
+.wl-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.25rem;
+  cursor: pointer;
+  transition: border-color 0.22s, transform 0.2s, box-shadow 0.22s;
+  animation: fadeUp 0.4s ease both;
+  position: relative;
+  overflow: hidden;
+}
+.wl-card:hover {
+  border-color: var(--border-hi);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.35), 0 0 24px rgba(124,58,237,0.1);
+}
+
+/* accent line at top */
+.wl-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.wl-card:hover::before { opacity: 1; }
+
+.wl-card-header {
+  display: flex; justify-content: space-between;
+  align-items: flex-start; margin-bottom: 0.75rem;
+}
+.wl-card-info { display: flex; align-items: center; gap: 0.65rem; }
+.wl-ticker-badge {
+  width: 42px; height: 42px;
+  background: var(--accent-lo);
+  border: 1px solid var(--border-hi);
+  border-radius: 8px;
+  display: grid; place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.7rem; font-weight: 700;
+  color: var(--accent-hi); flex-shrink: 0;
+}
+.wl-ticker-name {
+  font-family: var(--font-mono);
+  font-size: 0.95rem; font-weight: 700;
+  color: var(--text-1);
+}
+.wl-ticker-industry {
+  font-size: 0.68rem; color: var(--text-3);
+  margin-top: 1px;
+}
+.wl-remove-btn {
+  background: none; border: none; cursor: pointer;
+  color: var(--text-3); font-size: 0.9rem;
+  padding: 0.2rem 0.4rem; border-radius: 4px;
+  line-height: 1; transition: color 0.2s, background 0.2s;
+  opacity: 0; pointer-events: none;
+}
+.wl-card:hover .wl-remove-btn {
+  opacity: 1; pointer-events: auto;
+}
+.wl-remove-btn:hover { color: var(--red); background: rgba(239,68,68,0.1); }
+
+/* Price row */
+.wl-price-row {
+  display: flex; align-items: baseline;
+  justify-content: space-between; margin-bottom: 0.5rem;
+}
+.wl-price {
+  font-family: var(--font-mono);
+  font-size: 1.3rem; font-weight: 700; color: var(--text-1);
+  transition: color 0.3s;
+}
+.wl-change {
+  font-family: var(--font-mono);
+  font-size: 0.85rem; font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 5px;
+}
+.wl-change.up   { color: var(--green); background: rgba(34,197,94,0.1); }
+.wl-change.down { color: var(--red);   background: rgba(239,68,68,0.1); }
+
+/* Mini sparkline */
+.wl-sparkline-wrap {
+  height: 48px; margin: 0.5rem 0;
+}
+.wl-sparkline-wrap canvas { width: 100% !important; height: 100% !important; }
+
+/* Indicators row */
+.wl-indicators {
+  display: flex; gap: 0; margin-top: 0.6rem;
+  border-top: 1px solid var(--border); padding-top: 0.65rem;
+}
+.wl-ind {
+  flex: 1; display: flex; flex-direction: column;
+  gap: 0.15rem; align-items: center;
+}
+.wl-ind + .wl-ind {
+  border-left: 1px solid var(--border);
+}
+.wl-ind-label {
+  font-size: 0.6rem; color: var(--text-3);
+  text-transform: uppercase; letter-spacing: 0.06em;
+  font-family: var(--font-mono);
+}
+.wl-ind-val {
+  font-family: var(--font-mono);
+  font-size: 0.78rem; font-weight: 700; color: var(--text-1);
+}
+.wl-ind-val.up   { color: var(--green); }
+.wl-ind-val.down { color: var(--red); }
+.wl-ind-val.warn { color: #f97316; }
+
+/* Volume bar */
+.wl-vol-bar-wrap {
+  height: 3px; background: rgba(255,255,255,0.06);
+  border-radius: 999px; overflow: hidden;
+  margin: 0.5rem 0 0;
+}
+.wl-vol-bar {
+  height: 100%; border-radius: 999px;
+  transition: width 0.6s ease;
+}
+
+/* ── Modal ── */
+.wl-modal-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+  animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+
+.wl-modal {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  width: 100%; max-width: 420px;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.6), 0 0 60px rgba(124,58,237,0.1);
+  animation: slideUp 0.25s ease;
+}
+@keyframes slideUp { from { transform:translateY(20px); opacity:0; } to { transform:translateY(0); opacity:1; } }
+
+.wl-modal-header {
+  display: flex; justify-content: space-between;
+  align-items: flex-start; margin-bottom: 0.85rem;
+}
+.wl-modal-ticker {
+  font-family: var(--font-mono);
+  font-size: 1.2rem; font-weight: 700;
+  color: var(--accent-hi); margin-right: 0.5rem;
+}
+.wl-modal-name { font-size: 0.82rem; color: var(--text-2); }
+.wl-modal-close {
+  background: none; border: none; cursor: pointer;
+  color: var(--text-3); font-size: 1rem; padding: 0.2rem 0.4rem;
+  border-radius: 4px; transition: color 0.2s, background 0.2s;
+}
+.wl-modal-close:hover { color: var(--text-1); background: rgba(255,255,255,0.06); }
+
+.wl-modal-price-row {
+  display: flex; align-items: baseline; gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.wl-modal-price {
+  font-family: var(--font-mono);
+  font-size: 1.65rem; font-weight: 700; color: var(--text-1);
+}
+.wl-modal-chg {
+  font-family: var(--font-mono);
+  font-size: 0.9rem; font-weight: 700;
+}
+.wl-modal-chg.up   { color: var(--green); }
+.wl-modal-chg.down { color: var(--red); }
+
+.wl-modal-chart-wrap {
+  height: 130px; margin-bottom: 1rem;
+  background: var(--bg-card2);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem;
+}
+
+.wl-modal-stats {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 0.5rem; margin-bottom: 1.1rem;
+}
+.wl-mstat {
+  background: var(--bg-card2);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.6rem;
+  display: flex; flex-direction: column; gap: 0.2rem;
+  align-items: center;
+}
+.wl-mstat span {
+  font-size: 0.6rem; color: var(--text-3);
+  text-transform: uppercase; letter-spacing: 0.07em;
+  font-family: var(--font-mono);
+}
+.wl-mstat strong {
+  font-family: var(--font-mono);
+  font-size: 0.82rem; color: var(--text-1);
+}
+
+.wl-modal-actions {
+  display: flex; gap: 0.65rem;
+}
+.wl-modal-btn {
+  flex: 1; text-align: center;
+  padding: 0.65rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem; font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s;
+  font-family: var(--font-body);
+}
+.wl-modal-btn--primary {
+  background: var(--accent); color: #fff;
+  border: 1px solid var(--accent);
+}
+.wl-modal-btn--primary:hover { background: #6d28d9; }
+.wl-modal-btn--secondary {
+  background: var(--bg-card2); color: var(--text-2);
+  border: 1px solid var(--border);
+}
+.wl-modal-btn--secondary:hover { color: var(--text-1); border-color: rgba(255,255,255,0.15); }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .wl-add-bar { flex-direction: column; align-items: stretch; }
+  .wl-add-right { flex-direction: column; }
+  .wl-add-select { min-width: 100%; }
+  .wl-grid { grid-template-columns: 1fr; }
+}

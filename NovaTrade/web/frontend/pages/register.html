@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Đăng ký – NovaTrade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/auth.css"/>
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+  <div class="bg-glow bg-glow--1"></div>
+  <div class="bg-glow bg-glow--2"></div>
+
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span class="tick up">VNM +1.24%</span>
+      <span class="tick down">VIC -0.66%</span>
+      <span class="tick up">FPT +2.10%</span>
+      <span class="tick down">TCB -0.33%</span>
+      <span class="tick up">HPG +0.88%</span>
+      <span class="tick up">MWG +1.55%</span>
+      <span class="tick down">SHB -0.20%</span>
+      <span class="tick up">VHM +0.74%</span>
+      <span class="tick up">VNM +1.24%</span>
+      <span class="tick down">VIC -0.66%</span>
+      <span class="tick up">FPT +2.10%</span>
+      <span class="tick down">TCB -0.33%</span>
+      <span class="tick up">HPG +0.88%</span>
+      <span class="tick up">MWG +1.55%</span>
+      <span class="tick down">SHB -0.20%</span>
+      <span class="tick up">VHM +0.74%</span>
+    </div>
+  </div>
+
+  <div class="auth-layout">
+
+    <!-- Left panel -->
+    <div class="auth-panel-left">
+      <a href="index.html" class="auth-logo">
+        <div class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+            <path d="M4 20 L10 12 L16 16 L22 6" stroke="var(--accent-hi)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="22" cy="6" r="2.5" fill="var(--accent-hi)"/>
+          </svg>
+        </div>
+        <span class="logo-text">Nova<span class="accent">Trade</span></span>
+      </a>
+
+      <div class="auth-panel-left__content">
+        <h2 class="panel-heading">Bắt đầu hành trình<br/>đầu tư của bạn.</h2>
+        <p class="panel-sub">Tạo tài khoản miễn phí và theo dõi danh mục cổ phiếu ngay hôm nay.</p>
+
+        <div class="feature-list">
+          <div class="feat-item">
+            <span class="feat-icon">📊</span>
+            <span>Dashboard phân tích trực quan</span>
+          </div>
+          <div class="feat-item">
+            <span class="feat-icon">⚡</span>
+            <span>Cập nhật chỉ số kỹ thuật liên tục</span>
+          </div>
+          <div class="feat-item">
+            <span class="feat-icon">🔔</span>
+            <span>Cảnh báo RSI quá mua / quá bán</span>
+          </div>
+          <div class="feat-item">
+            <span class="feat-icon">🔍</span>
+            <span>So sánh nhiều mã cổ phiếu cùng lúc</span>
+          </div>
+        </div>
+
+        <div class="panel-chart">
+          <svg viewBox="0 0 340 100" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="lg2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--green)" stop-opacity="0.25"/>
+                <stop offset="100%" stop-color="var(--green)" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0,80 L50,70 L90,75 L130,55 L170,40 L210,45 L250,25 L290,18 L340,8"
+                  stroke="var(--green)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M0,80 L50,70 L90,75 L130,55 L170,40 L210,45 L250,25 L290,18 L340,8 L340,100 L0,100Z"
+                  fill="url(#lg2)"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right panel: Form -->
+    <div class="auth-panel-right">
+      <div class="auth-card auth-card--register">
+
+        <div class="auth-card__header">
+          <h1 class="auth-title">Tạo tài khoản</h1>
+          <p class="auth-desc">Điền thông tin bên dưới để bắt đầu sử dụng NovaTrade.</p>
+        </div>
+
+        <div class="auth-form" id="registerForm">
+
+          <!-- Username -->
+          <div class="form-group" id="group-reg-username">
+            <label class="form-label" for="regUsername">Tên đăng nhập</label>
+            <div class="input-wrap">
+              <span class="input-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+                </svg>
+              </span>
+              <input type="text" id="regUsername" class="form-input" placeholder="Tối thiểu 4 ký tự" autocomplete="username"/>
+            </div>
+            <span class="form-error" id="err-reg-username"></span>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group" id="group-reg-email">
+            <label class="form-label" for="regEmail">Email</label>
+            <div class="input-wrap">
+              <span class="input-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/>
+                  <path d="M2 7l10 7 10-7"/>
+                </svg>
+              </span>
+              <input type="email" id="regEmail" class="form-input" placeholder="example@email.com" autocomplete="email"/>
+            </div>
+            <span class="form-error" id="err-reg-email"></span>
+          </div>
+
+          <!-- Gender -->
+          <div class="form-group" id="group-reg-gender">
+            <label class="form-label">Giới tính</label>
+            <div class="gender-group">
+              <label class="gender-option">
+                <input type="radio" name="gender" value="male" checked/>
+                <span class="gender-box">Nam</span>
+              </label>
+              <label class="gender-option">
+                <input type="radio" name="gender" value="female"/>
+                <span class="gender-box">Nữ</span>
+              </label>
+              <label class="gender-option">
+                <input type="radio" name="gender" value="other"/>
+                <span class="gender-box">Khác</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group" id="group-reg-password">
+            <label class="form-label" for="regPassword">Mật khẩu</label>
+            <div class="input-wrap">
+              <span class="input-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+              </span>
+              <input type="password" id="regPassword" class="form-input" placeholder="Tối thiểu 6 ký tự" autocomplete="new-password"/>
+              <button type="button" class="toggle-pw" id="toggleRegPw">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="eye-icon">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+            <!-- Password strength -->
+            <div class="pw-strength" id="pwStrength" style="display:none">
+              <div class="pw-strength-bar">
+                <div class="pw-strength-fill" id="pwFill"></div>
+              </div>
+              <span class="pw-strength-label" id="pwLabel"></span>
+            </div>
+            <span class="form-error" id="err-reg-password"></span>
+          </div>
+
+          <!-- Confirm password -->
+          <div class="form-group" id="group-reg-confirm">
+            <label class="form-label" for="regConfirm">Xác nhận mật khẩu</label>
+            <div class="input-wrap">
+              <span class="input-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 12l2 2 4-4"/><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+              </span>
+              <input type="password" id="regConfirm" class="form-input" placeholder="Nhập lại mật khẩu" autocomplete="new-password"/>
+            </div>
+            <span class="form-error" id="err-reg-confirm"></span>
+          </div>
+
+          <div class="form-alert" id="regAlert" style="display:none"></div>
+
+          <button type="button" class="btn-submit" id="btnRegister">
+            <span id="regBtnText">Tạo tài khoản</span>
+            <span id="regSpinner" class="spinner" style="display:none"></span>
+          </button>
+
+          <div class="auth-divider"><span>hoặc</span></div>
+
+          <p class="auth-switch">
+            Đã có tài khoản?
+            <a href="login.html" class="auth-link">Đăng nhập</a>
+          </p>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="../js/auth.js"></script>
+</body>
+</html>
